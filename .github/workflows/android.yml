@@ -22,6 +22,14 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+      - name: Restore uploaded source layout
+        run: |
+          mkdir -p app/src/main/java/ru/ooofirst/mystamp app/src/main/res/drawable app/src/main/assets/drawings
+          cp AndroidManifest.xml app/src/main/
+          cp MainActivity.java app/src/main/java/ru/ooofirst/mystamp/
+          cp app_icon.png app/src/main/res/drawable/
+          cp index.html banner.webp product.jpg icon192.png icon512.png manifest.webmanifest sw.js app/src/main/assets/
+          for i in $(seq 1 75); do cp "$i.png" app/src/main/assets/drawings/; done
       - name: Build and lint
         run: gradle --no-daemon :app:assembleDebug :app:lintDebug :app:testDebugUnitTest
       - name: Verify APK signature
